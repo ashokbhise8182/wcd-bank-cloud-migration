@@ -1,0 +1,22 @@
+name: My First Workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Print Hello World
+        run: echo "Hello, WCD Bank! This is my first GitHub Actions workflow."
+
+      - name: Show environment variable
+        env:
+          MY_NAME: "Datacom DevOps Engineer"
+        run: echo "Running as $MY_NAME"
